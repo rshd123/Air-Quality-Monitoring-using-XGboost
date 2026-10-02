@@ -1,19 +1,11 @@
-#include <WiFi.h>
 #include <DHT.h>
 #include <HardwareSerial.h>
-#include "xgb_model.h"   // Your converted XGBoost model
-
-// ===== WIFI =====
-const char* ssid = "Srivarshan's iphone";
-const char* password = "1231231008";
+#include "xgb_model.h"
 
 // ===== DHT11 =====
 #define DHTPIN 4
 #define DHTTYPE DHT11
 DHT dht(DHTPIN, DHTTYPE);
-
-// ===== MQ135 =====
-#define MQ135_PIN 34
 
 // ===== PMS7003 =====
 HardwareSerial pmsSerial(2);
@@ -30,18 +22,7 @@ void setup() {
 
   dht.begin();
 
-  // WiFi.begin(ssid, password);
-  // Serial.print("Connecting to WiFi");
-
-  // while (WiFi.status() != WL_CONNECTED) {
-  //   delay(500);
-  //   Serial.print(".");
-  // }
-
-  // Serial.println("\nWiFi Connected!");
-  // Serial.print("IP Address: ");
-  // Serial.println(WiFi.localIP());
-
+  // PMS7003 Serial
   pmsSerial.begin(9600, SERIAL_8N1, PMS_RX, PMS_TX);
 }
 
@@ -55,31 +36,19 @@ void loop() {
 
   if (isnan(humidity) || isnan(temperature)) {
     Serial.println("DHT11 Read Failed!");
-    delay(1000);
+    delay(2000);
     return;
   }
-
-  Serial.print("Temperature: ");
-  Serial.println(temperature);
-
-  Serial.print("Humidity: ");
-  Serial.println(humidity);
-
-  // ----- Read MQ135 -----
-  // int gasValue = analogRead(MQ135_PIN);
-  // Serial.print("MQ135 Analog: ");
-  // Serial.println(gasValue);
 
   // ----- Read PMS7003 -----
   uint16_t pm25 = 0;
   uint16_t pm10 = 0;
 
   while (pmsSerial.available()) {
-
     if (pmsSerial.read() == 0x42) {
       if (pmsSerial.peek() == 0x4D) {
 
-        pmsSerial.read(); // consume 0x4D
+        pmsSerial.read();
         pmsSerial.readBytes(buffer, 30);
 
         pm25 = (buffer[6] << 8) | buffer[7];
@@ -89,12 +58,6 @@ void loop() {
       }
     }
   }
-
-  Serial.print("PM2.5: ");
-  Serial.println(pm25);
-
-  Serial.print("PM10: ");
-  Serial.println(pm10);
 
   // =============================
   // ===== XGBoost Prediction ====
@@ -107,11 +70,9 @@ void loop() {
     humidity
   };
 
-  float outputs[6];   // 6 AQI classes
-
+  float outputs[6];
   score(features, outputs);
 
-  // ----- Find max score -----
   int predictedClass = 0;
   float maxScore = outputs[0];
 
@@ -122,14 +83,10 @@ void loop() {
     }
   }
 
-  Serial.print("Predicted Class Index: ");
-  Serial.println(predictedClass);
-
-  // ----- Map to AQI Label -----
   String aqiLabel;
 
   switch(predictedClass) {
-    case 0: aqiLabel = "Good"; break;
+    // aqiLabel = "Good"; break;
     case 1: aqiLabel = "Satisfactory"; break;
     case 2: aqiLabel = "Moderate"; break;
     case 3: aqiLabel = "Good"; break;
@@ -138,8 +95,13 @@ void loop() {
     default: aqiLabel = "Unknown"; break;
   }
 
-  Serial.print("AQI Category: ");
-  Serial.println(aqiLabel);
+  // ----- Print Results -----
+  Serial.print("Temperature: "); Serial.println(temperature);
+  Serial.print("Humidity: "); Serial.println(humidity);
+  Serial.print("PM2.5: "); Serial.println(pm25);
+  Serial.print("PM10: "); Serial.println(pm10);
+  Serial.print("Predicted Class Index: "); Serial.println(predictedClass);
+  Serial.print("AQI Category: "); Serial.println(aqiLabel);
 
-  delay(2000);
+  delay(5000); // update every 5 sec
 }

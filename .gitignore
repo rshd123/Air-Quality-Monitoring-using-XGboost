@@ -1,2 +1,8 @@
 Dataset.csv
 final_dataset.csv
+/Research Paper
+
+web/frontend/dist/
+web/frontend/node_modules/
+web/backend/dist/
+web/backend/node_modules/
