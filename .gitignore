@@ -2,6 +2,10 @@ Dataset.csv
 final_dataset.csv
 /Research Paper
 
+.env
+.env.*
+!.env.example
+
 web/frontend/dist/
 web/frontend/node_modules/
 web/backend/dist/
