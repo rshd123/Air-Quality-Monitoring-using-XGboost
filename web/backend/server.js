@@ -14,7 +14,7 @@ app.use(express.json());
 app.use("/api/air-quality", airQualityRoutes);
 
 app.get("/", (req, res) => {
-    res.send("Backend running 🚀");
+    res.send("Backend running");
 });
 
 const PORT = process.env.PORT || 5000;
@@ -27,10 +27,10 @@ app.listen(PORT, () => {
 
 await mongoose.connect(process.env.URL)
     .then(() => {
-        console.log('✅ MongoDB Atlas connected successfully');
+        console.log('MongoDB Atlas connected successfully');
     })
     .catch((err) => {
-        console.error('❌ MongoDB connection error:', err.message);
+        console.error('MongoDB connection error:', err.message);
         process.exit(1);
     });
 

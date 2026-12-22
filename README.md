@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌫️ IoT Air Quality Monitoring with XGBoost on ESP32
+# IoT Air Quality Monitoring with XGBoost on ESP32
 
 **Real-time AQI categorization on a low-cost ESP32, using a PMS7003 dust sensor, a DHT11 and an XGBoost model that runs on the device.**
 
@@ -16,18 +16,18 @@
 ![Test accuracy](https://img.shields.io/badge/test%20accuracy-99.2%25-brightgreen)
 ![AQI standard](https://img.shields.io/badge/AQI-CPCB%20India-blue)
 
-[Overview](#-overview) •
-[Results](#-results) •
-[Hardware](#-hardware--wiring) •
-[Quick start](#-quick-start) •
-[Data](#-data-sources) •
-[Structure](#-project-structure)
+[Overview](#overview) •
+[Results](#results) •
+[Hardware](#hardware--wiring) •
+[Quick start](#quick-start) •
+[Data](#data-sources) •
+[Structure](#project-structure)
 
 </div>
 
 ---
 
-## 📌 Overview
+## Overview
 
 An ESP32 reads **PM2.5, PM10, temperature and humidity**, and classifies the air into a **CPCB (India) AQI category**
 on the microcontroller, with no cloud needed. When Wi-Fi is available, each reading is also sent to a web dashboard.
@@ -43,20 +43,20 @@ flowchart LR
     F --> H["React dashboard"]
 ```
 
-**AQI categories:** 🟢 Good · 🟢 Satisfactory · 🟡 Moderate · 🟠 Poor · 🔴 Very Poor
+**AQI categories:** Good · Satisfactory · Moderate · Poor · Very Poor
 <sub>(Severe exists in CPCB but never occurs in this dataset; the highest AQI is 380.)</sub>
 
-### ✨ Features
+### Features
 
-- ⚡ **On-device inference:** the model is compiled to plain C and works offline
-- ✅ **Verified export:** the ESP32 model gives the same prediction as Python on every one of the 3,287 days
-- 🔒 **Reliable sensor reading:** PMS7003 frames are checksum-checked, and failed reads are skipped
-- 📡 **Live dashboard:** readings are uploaded over Wi-Fi to Express + MongoDB and shown in React
-- 🔁 **Reproducible pipeline:** notebooks run end-to-end with pinned package versions
+- **On-device inference:** the model is compiled to plain C and works offline
+- **Verified export:** the ESP32 model gives the same prediction as Python on every one of the 3,287 days
+- **Reliable sensor reading:** PMS7003 frames are checksum-checked, and failed reads are skipped
+- **Live dashboard:** readings are uploaded over Wi-Fi to Express + MongoDB and shown in React
+- **Reproducible pipeline:** notebooks run end-to-end with pinned package versions
 
 ---
 
-## 📊 Results
+## Results
 
 Trained on **2015–2021** and tested on **2022–2023** (730 days the model never saw).
 
@@ -81,7 +81,7 @@ Trained on **2015–2021** and tested on **2022–2023** (730 days the model nev
 
 ---
 
-## 🔌 Hardware & Wiring
+## Hardware & Wiring
 
 | Sensor | Sensor pin | ESP32 pin |
 |---|---|---|
@@ -96,7 +96,7 @@ Trained on **2015–2021** and tested on **2022–2023** (730 days the model nev
 | | A0 | **GPIO34** (through a voltage divider) |
 
 <details>
-<summary><b>⚠️ Wiring tips</b></summary>
+<summary><b>Wiring tips</b></summary>
 
 - PMS7003 **TX goes to ESP32 RX** (GPIO16), crossed over. The sensor needs 5 V for its fan, but its data pins are 3.3 V.
 - On a bare PMS7003 connector: pins 1–2 VCC, 3–4 GND, 7 RX, 9 TX; leave 5 (RESET) and 10 (SET) unconnected.
@@ -110,10 +110,10 @@ Trained on **2015–2021** and tested on **2022–2023** (730 days the model nev
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 <details open>
-<summary><b>1️⃣ Train the model (Python)</b></summary>
+<summary><b>1. Train the model (Python)</b></summary>
 
 ```bash
 conda create -n apm -c conda-forge python=3.10
@@ -132,7 +132,7 @@ Run the notebooks in order (open them from `notebooks/` or the repo root):
 </details>
 
 <details>
-<summary><b>2️⃣ Flash the ESP32</b></summary>
+<summary><b>2. Flash the ESP32</b></summary>
 
 1. Copy `firmware/aqi_node/secrets.example.h` to **`secrets.h`** and fill in:
    ```cpp
@@ -153,7 +153,7 @@ Run the notebooks in order (open them from `notebooks/` or the repo root):
 </details>
 
 <details>
-<summary><b>3️⃣ Run the dashboard</b></summary>
+<summary><b>3. Run the dashboard</b></summary>
 
 ```bash
 # Backend: http://localhost:5000
@@ -178,7 +178,7 @@ npm run dev
 
 ---
 
-## 📚 Data Sources
+## Data Sources
 
 | Data | Source |
 |---|---|
@@ -195,7 +195,7 @@ npm run dev
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 ├── notebooks/          01 data prep → 02 training → 03 export to C
@@ -216,7 +216,7 @@ npm run dev
 
 ---
 
-## 🔭 Future Work
+## Future Work
 
 - [ ] Validate on CPCB station data, with a reference monitor placed next to the sensor
 - [ ] Humidity correction / calibration for the PMS7003
@@ -225,5 +225,5 @@ npm run dev
 - [ ] Over-the-air (OTA) model updates
 
 <div align="center">
-<sub>Built for SDG 13: Climate Action 🌍</sub>
+<sub>Built for SDG 13: Climate Action</sub>
 </div>
