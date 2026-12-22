@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { getAirQualityHistory, deleteAirQualityRecord } from '../services/api';
+import { getAqiColor } from '../utils/aqi';
 import { Cloud, ThermometerSun, Droplets, Wind, AlertTriangle, Calendar, RefreshCw, Trash2 } from 'lucide-react';
 
 function HistoryDashboard() {
@@ -41,18 +42,6 @@ function HistoryDashboard() {
   useEffect(() => {
     fetchHistory();
   }, []);
-
-  const getAqiColor = (category) => {
-    if (!category) return 'bg-gray-100 text-gray-800 border-gray-200';
-    const lower = category.toLowerCase();
-    if (lower.includes('good') || lower.includes('green')) return 'bg-emerald-100 text-emerald-800 border-emerald-200';
-    if (lower.includes('moderate') || lower.includes('yellow')) return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-    if (lower.includes('unhealthy for sensitive') || lower.includes('orange')) return 'bg-orange-100 text-orange-800 border-orange-200';
-    if (lower.includes('unhealthy') || lower.includes('red')) return 'bg-red-100 text-red-800 border-red-200';
-    if (lower.includes('very unhealthy') || lower.includes('purple')) return 'bg-purple-100 text-purple-800 border-purple-200';
-    if (lower.includes('hazardous') || lower.includes('maroon')) return 'bg-rose-100 text-rose-800 border-rose-200';
-    return 'bg-blue-100 text-blue-800 border-blue-200';
-  };
 
   const formatDateTime = (dateString) => {
     const date = new Date(dateString);
@@ -141,7 +130,7 @@ function HistoryDashboard() {
                       {timeFormatted}
                     </td>
                     <td className="px-6 py-4">
-                      <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border ${getAqiColor(doc.aqiCategory)}`}>
+                      <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border ${getAqiColor(doc.aqiCategory, 'badge')}`}>
                         {doc.aqiCategory || 'Unknown'}
                       </span>
                     </td>

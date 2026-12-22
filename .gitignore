@@ -1,12 +1,21 @@
-Dataset.csv
-final_dataset.csv
+# Old local data files (superseded by data/raw and data/processed)
+data/archive/
 /Research Paper
 
+# Environment files (keep the .env.example templates)
 .env
 .env.*
 !.env.example
 
+# Web build output and dependencies
 web/frontend/dist/
 web/frontend/node_modules/
 web/backend/dist/
 web/backend/node_modules/
+
+# Wi-Fi credentials / server URL for the ESP32 sketches (copy secrets.example.h)
+secrets.h
+
+# Python
+__pycache__/
+.ipynb_checkpoints/

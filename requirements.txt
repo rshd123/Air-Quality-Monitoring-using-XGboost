@@ -1,0 +1,14 @@
+# Python 3.10 (conda env "apm"):
+#   conda create -n apm -c conda-forge python=3.10
+#   conda activate apm
+#   pip install -r requirements.txt
+numpy==1.26.4
+pandas==2.2.3
+xgboost==1.7.6
+scikit-learn==1.5.2
+matplotlib==3.10.9
+seaborn==0.13.2
+requests==2.34.2
+# to run the notebooks
+ipykernel==7.3.0
+nbconvert==7.17.2

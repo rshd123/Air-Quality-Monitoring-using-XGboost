@@ -24,7 +24,8 @@ const airQualitySchema = new mongoose.Schema({
   aqiCategory: {
     type: String,
     required: true,
-    enum: ['Good', 'Moderate', 'Poor', 'Very Poor', 'Severe'],
+    // CPCB AQI categories (must match AQI_LABELS in the ESP32 firmware's xgb_model.h)
+    enum: ['Good', 'Satisfactory', 'Moderate', 'Poor', 'Very Poor', 'Severe'],
   },
   createdAt: {
     type: Date,

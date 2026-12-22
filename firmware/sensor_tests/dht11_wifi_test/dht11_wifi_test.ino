@@ -6,8 +6,7 @@
 #define DHTTYPE DHT11
 #include <WiFi.h>
 #include <DHT.h>
-const char* ssid = "Airtel_mush_1896";
-const char* password = "CfarithaC@1";
+#include "secrets.h"  // WIFI_SSID / WIFI_PASSWORD (git-ignored, see secrets.example.h)
 DHT dht(DHTPIN, DHTTYPE);
 
 void setup() {
@@ -20,7 +19,7 @@ void setup() {
 
   // Connect WiFi
   Serial.print("Connecting to WiFi");
-  WiFi.begin(ssid, password);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);

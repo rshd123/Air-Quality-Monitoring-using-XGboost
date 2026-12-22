@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { getLatestAirQuality } from './services/api';
 import { Cloud, ThermometerSun, Droplets, Wind, AlertTriangle, Activity, RefreshCw } from 'lucide-react';
 import HistoryDashboard from './components/HistoryDashboard';
+import { getAqiColor } from './utils/aqi';
 
 function StatCard({ title, value, unit, icon: Icon, colorClass, highlightClass }) {
   return (
@@ -51,18 +52,6 @@ function App() {
     const interval = setInterval(fetchData, 30000);
     return () => clearInterval(interval);
   }, []);
-
-  const getAqiColor = (category) => {
-    if (!category) return 'bg-gray-100 text-gray-600 border-gray-200';
-    const lower = category.toLowerCase();
-    if (lower.includes('good') || lower.includes('green')) return 'bg-emerald-50 text-emerald-600 border-emerald-200';
-    if (lower.includes('moderate') || lower.includes('yellow')) return 'bg-yellow-50 text-yellow-600 border-yellow-200';
-    if (lower.includes('unhealthy for sensitive') || lower.includes('orange')) return 'bg-orange-50 text-orange-600 border-orange-200';
-    if (lower.includes('unhealthy') || lower.includes('red')) return 'bg-red-50 text-red-600 border-red-200';
-    if (lower.includes('very unhealthy') || lower.includes('purple')) return 'bg-purple-50 text-purple-600 border-purple-200';
-    if (lower.includes('hazardous') || lower.includes('maroon')) return 'bg-rose-50 text-rose-800 border-rose-200';
-    return 'bg-blue-50 text-blue-600 border-blue-200'; // Default fallback
-  };
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-900 pb-12">

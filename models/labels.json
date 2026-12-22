@@ -1,0 +1,15 @@
+{
+  "classes": [
+    "Good",
+    "Satisfactory",
+    "Moderate",
+    "Poor",
+    "Very Poor"
+  ],
+  "features": [
+    "pm25",
+    "pm10",
+    "temp",
+    "humidity"
+  ]
+}
